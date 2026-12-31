@@ -1,0 +1,219 @@
+{
+  "gate": "FAIL",
+  "score": 0,
+  "grade": "F",
+  "total": 15,
+  "blocking": 12,
+  "waived": 0,
+  "fail_on": [
+    "critical",
+    "high"
+  ],
+  "counts": {
+    "critical": 2,
+    "high": 10,
+    "medium": 2,
+    "low": 1,
+    "info": 0
+  },
+  "by_tool": {
+    "gitleaks": 2,
+    "pip-audit": 4,
+    "semgrep": 5,
+    "trivy": 4
+  },
+  "by_category": {
+    "dependency": 6,
+    "sast": 5,
+    "secret": 2,
+    "iac": 2
+  },
+  "coverage": {
+    "owasp": {
+      "A06:2021 Vulnerable & Outdated Components": 6,
+      "A05:2021 Security Misconfiguration": 3,
+      "A03:2021 Injection": 2,
+      "A07:2021 Identification & Authentication Failures": 2,
+      "A02:2021 Cryptographic Failures": 1,
+      "A08:2021 Software & Data Integrity Failures": 1
+    },
+    "iso27001": {
+      "A.8.8 Management of technical vulnerabilities": 6,
+      "A.8.28 Secure coding": 5,
+      "A.5.17 Authentication information": 2,
+      "A.8.9 Configuration management": 2
+    },
+    "nis2": {
+      "Art.21(2)(e) Security in development & acquisition": 7,
+      "Art.21(2)(d) Supply-chain security": 6,
+      "Art.21(2)(j) Use of cryptography; secrets management": 2
+    }
+  },
+  "findings": [
+    {
+      "tool": "trivy",
+      "rule_id": "CVE-2021-3711",
+      "title": "openssl: SM2 Decryption Buffer Overflow",
+      "severity": "critical",
+      "category": "dependency",
+      "location": "openssl@1.1.1d-0+deb10u6",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "gitleaks",
+      "rule_id": "aws-access-token",
+      "title": "AWS Access Token",
+      "severity": "critical",
+      "category": "secret",
+      "location": "app/vulnerable_app.py:16",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "iso27001": "A.5.17 Authentication information",
+      "nis2": "Art.21(2)(j) Use of cryptography; secrets management"
+    },
+    {
+      "tool": "pip-audit",
+      "rule_id": "CVE-2018-1000656",
+      "title": "Flask 0.12.2 is vulnerable (CVE-2018-1000656)",
+      "severity": "high",
+      "category": "dependency",
+      "location": "Flask@0.12.2",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "pip-audit",
+      "rule_id": "CVE-2019-10906",
+      "title": "Jinja2 2.10 is vulnerable (CVE-2019-10906)",
+      "severity": "high",
+      "category": "dependency",
+      "location": "Jinja2@2.10",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "pip-audit",
+      "rule_id": "CVE-2020-14343",
+      "title": "PyYAML 5.3 is vulnerable (CVE-2020-14343)",
+      "severity": "high",
+      "category": "dependency",
+      "location": "PyYAML@5.3",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "pip-audit",
+      "rule_id": "CVE-2018-18074",
+      "title": "requests 2.19.1 is vulnerable (CVE-2018-18074)",
+      "severity": "high",
+      "category": "dependency",
+      "location": "requests@2.19.1",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "trivy",
+      "rule_id": "CVE-2018-25032",
+      "title": "zlib: memory corruption on deflate",
+      "severity": "high",
+      "category": "dependency",
+      "location": "zlib@1.2.11.dfsg-1",
+      "owasp": "A06:2021 Vulnerable & Outdated Components",
+      "iso27001": "A.8.8 Management of technical vulnerabilities",
+      "nis2": "Art.21(2)(d) Supply-chain security"
+    },
+    {
+      "tool": "trivy",
+      "rule_id": "DS002",
+      "title": "Image user should not be 'root'",
+      "severity": "high",
+      "category": "iac",
+      "location": "app/Dockerfile:12",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "iso27001": "A.8.9 Configuration management",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "semgrep",
+      "rule_id": "python.flask.security.audit.tainted-sql-string",
+      "title": "User input is formatted directly into an SQL query, allowing SQL injection.",
+      "severity": "high",
+      "category": "sast",
+      "location": "app/vulnerable_app.py:28",
+      "owasp": "A03:2021 Injection",
+      "iso27001": "A.8.28 Secure coding",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "semgrep",
+      "rule_id": "python.lang.security.audit.dangerous-subprocess-use",
+      "title": "subprocess call with shell=True and user input allows command injection.",
+      "severity": "high",
+      "category": "sast",
+      "location": "app/vulnerable_app.py:37",
+      "owasp": "A03:2021 Injection",
+      "iso27001": "A.8.28 Secure coding",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "semgrep",
+      "rule_id": "python.lang.security.deserialization.avoid-pickle",
+      "title": "pickle.loads on untrusted input allows arbitrary code execution.",
+      "severity": "high",
+      "category": "sast",
+      "location": "app/vulnerable_app.py:50",
+      "owasp": "A08:2021 Software & Data Integrity Failures",
+      "iso27001": "A.8.28 Secure coding",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "gitleaks",
+      "rule_id": "generic-api-key",
+      "title": "Hardcoded Flask secret key",
+      "severity": "high",
+      "category": "secret",
+      "location": "app/vulnerable_app.py:17",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "iso27001": "A.5.17 Authentication information",
+      "nis2": "Art.21(2)(j) Use of cryptography; secrets management"
+    },
+    {
+      "tool": "semgrep",
+      "rule_id": "python.lang.security.audit.insecure-hash-algorithm-md5",
+      "title": "MD5 is a weak hash for passwords. Use a strong algorithm such as bcrypt or argon2.",
+      "severity": "medium",
+      "category": "sast",
+      "location": "app/vulnerable_app.py:44",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "iso27001": "A.8.28 Secure coding",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "semgrep",
+      "rule_id": "python.flask.security.audit.app-run-param-config.debug-enabled",
+      "title": "Flask app running with debug=True exposes the Werkzeug debugger. Disable it in production.",
+      "severity": "medium",
+      "category": "sast",
+      "location": "app/vulnerable_app.py:55",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "iso27001": "A.8.28 Secure coding",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    },
+    {
+      "tool": "trivy",
+      "rule_id": "DS026",
+      "title": "No HEALTHCHECK defined",
+      "severity": "low",
+      "category": "iac",
+      "location": "app/Dockerfile:1",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "iso27001": "A.8.9 Configuration management",
+      "nis2": "Art.21(2)(e) Security in development & acquisition"
+    }
+  ]
+}
