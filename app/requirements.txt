@@ -1,0 +1,5 @@
+# Intentionally old, vulnerable pins so pip-audit and Trivy have real CVEs to find.
+Flask==0.12.2
+Jinja2==2.10
+PyYAML==5.3
+requests==2.19.1
