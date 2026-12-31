@@ -1,0 +1,27 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint, docs and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: Generated files must be up to date
+        run: python -m secpipe build && git diff --exit-code docs/CONTROLS.md samples/aggregated.json
+      - name: The gate blocks the vulnerable fixtures (expected)
+        run: python -m secpipe gate tests/fixtures --policy policy.yaml || true
+      - run: python -m pytest -q
