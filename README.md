@@ -119,7 +119,7 @@ Prevent, detect, respond — and the attack that tests it all.
 | Project | Side | Its part |
 |---|---|---|
 | 🔐 **DevSecOps-Pipeline** | 🔵 prevent | Blocks vulnerable **code** before it ships (SAST, deps, containers) |
-| 🚀 [**PreFlight**](https://github.com/Yassinewex/PreFlight) | 🔵 prevent | Attacks the **running app** before launch — ship / don't-ship (DAST) |
+| 🚀 [**BreachGate**](https://github.com/Yassinewex/BreachGate) | 🔵 prevent | Attacks the **running app** before launch — ship / don't-ship (DAST) |
 | 🔒 [**Cloud-Guard**](https://github.com/Yassinewex/Cloud-Guard) | 🔵 prevent | Fixes the **cloud config** before an attack (CSPM) |
 | ☁️ [**Cloud-SOC**](https://github.com/Yassinewex/Cloud-SOC) | 🔵 detect | Catches the attack in the logs if a door was left open |
 | 🔎 [**Detection-Lab**](https://github.com/Yassinewex/Detection-Lab) | 🔵 detect | The Windows detection rules |
