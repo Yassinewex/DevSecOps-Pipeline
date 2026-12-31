@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 500" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" role="img" aria-label="On every push the pipeline runs four scanners (Gitleaks for secrets, Semgrep for code, Trivy for containers and IaC, pip-audit for dependencies). secpipe merges the findings, maps each to NIS2, ISO 27001 and OWASP, scores the result, and the gate blocks the release when the policy says so. On the sample app the gate fails with 15 findings, 12 blocking.">
+<defs><marker id="a0cf" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#4f8fcf"/></marker><marker id="36b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#2ea36b"/></marker><marker id="47d" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#8aa0b6"/></marker></defs>
+<rect width="1250" height="500" rx="16" fill="#0b0f14"/>
+<text x="38" y="44" fill="#f0f5fa" font-size="22" font-weight="700">DevSecOps-Pipeline &#183; stop the vulnerable build before it ships</text>
+<text x="38" y="68" fill="#8aa0b6" font-size="13">Four scanners on every push &#8594; one gate decision. Each finding tagged to NIS2, ISO&#160;27001 and OWASP.</text>
+<rect x="38" y="210" width="120" height="70" rx="11" fill="#0f2033" stroke="#2e6fb0" stroke-width="1.6"/>
+<text x="52" y="241" fill="#e6edf5" font-size="14.5" font-weight="600">git push</text>
+<text x="52" y="260" fill="#8aa0b6" font-size="11.5">or a PR</text>
+<rect x="210" y="108" width="170" height="66" rx="11" fill="#111b29" stroke="#3f6f9e" stroke-width="1.6"/>
+<text x="224" y="137" fill="#e6edf5" font-size="14.5" font-weight="600">Gitleaks</text>
+<text x="224" y="156" fill="#8aa0b6" font-size="11.5">secrets</text>
+<path d="M158 245 C184.0 245, 184.0 141.0, 210 141.0" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M158 245 C184.0 245, 184.0 141.0, 210 141.0" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="210" y="188" width="170" height="66" rx="11" fill="#111b29" stroke="#3f6f9e" stroke-width="1.6"/>
+<text x="224" y="217" fill="#e6edf5" font-size="14.5" font-weight="600">Semgrep</text>
+<text x="224" y="236" fill="#8aa0b6" font-size="11.5">code / SAST</text>
+<path d="M158 245 C184.0 245, 184.0 221.0, 210 221.0" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M158 245 C184.0 245, 184.0 221.0, 210 221.0" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="210" y="268" width="170" height="66" rx="11" fill="#111b29" stroke="#3f6f9e" stroke-width="1.6"/>
+<text x="224" y="297" fill="#e6edf5" font-size="14.5" font-weight="600">Trivy</text>
+<text x="224" y="316" fill="#8aa0b6" font-size="11.5">containers + IaC</text>
+<path d="M158 245 C184.0 245, 184.0 301.0, 210 301.0" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M158 245 C184.0 245, 184.0 301.0, 210 301.0" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="210" y="348" width="170" height="66" rx="11" fill="#111b29" stroke="#3f6f9e" stroke-width="1.6"/>
+<text x="224" y="377" fill="#e6edf5" font-size="14.5" font-weight="600">pip-audit</text>
+<text x="224" y="396" fill="#8aa0b6" font-size="11.5">dependencies</text>
+<path d="M158 245 C184.0 245, 184.0 381.0, 210 381.0" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M158 245 C184.0 245, 184.0 381.0, 210 381.0" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="452" y="186" width="186" height="118" rx="11" fill="#13203a" stroke="#6f8fb5" stroke-width="1.6"/>
+<text x="466" y="241" fill="#e6edf5" font-size="14.5" font-weight="600">secpipe</text>
+<text x="466" y="260" fill="#8aa0b6" font-size="11.5">merge · dedupe · map · score</text>
+<text x="545" y="270" fill="#9db3c9" font-size="11" text-anchor="middle">NIS2 &#183; ISO 27001 &#183; OWASP</text>
+<path d="M380 141.0 C416.0 141.0, 416.0 245, 452 245" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M380 221.0 C416.0 221.0, 416.0 245, 452 245" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M380 301.0 C416.0 301.0, 416.0 245, 452 245" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M380 381.0 C416.0 381.0, 416.0 245, 452 245" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<rect x="690" y="206" width="150" height="78" rx="11" fill="#2a1f12" stroke="#c08848" stroke-width="1.6"/>
+<text x="704" y="241" fill="#e6edf5" font-size="14.5" font-weight="600">Gate</text>
+<text x="704" y="260" fill="#8aa0b6" font-size="11.5">policy: fail on crit/high</text>
+<path d="M638 245 H690" fill="none" stroke="#4f8fcf" stroke-width="2.1" marker-end="url(#afcf)"/>
+<path d="M638 245 H690" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="905" y="120" width="150" height="74" rx="11" fill="#10351f" stroke="#2ea36b" stroke-width="1.6"/>
+<text x="919" y="153" fill="#8ff0b5" font-size="14.5" font-weight="600">Deploy</text>
+<text x="919" y="172" fill="#5fcf8f" font-size="11.5">gate PASS → ship</text>
+<rect x="905" y="300" width="150" height="74" rx="11" fill="#3a1416" stroke="#e5484d" stroke-width="1.6"/>
+<text x="919" y="333" fill="#ff9a9d" font-size="14.5" font-weight="600">Block</text>
+<text x="919" y="352" fill="#ff6b70" font-size="11.5">gate FAIL → stop</text>
+<path d="M840 232 C872.5 232, 872.5 157, 905 157" fill="none" stroke="#2ea36b" stroke-width="2.1" marker-end="url(#a36b)"/>
+<path d="M840 258 C872.5 258, 872.5 337, 905 337" fill="none" stroke="#e5484d" stroke-width="2.1" marker-end="url(#a84d)"/>
+<path d="M840 258 C872.5 258, 872.5 337, 905 337" fill="none" stroke="#fff" stroke-width="2.1" stroke-dasharray="4 10" opacity="0.45"><animate attributeName="stroke-dashoffset" from="0" to="-140" dur="2.6s" repeatCount="indefinite"/></path>
+<rect x="905" y="392" width="300" height="56" rx="10" fill="#160d0e" stroke="#4a1e20"/>
+<text x="920" y="414" fill="#ff8a8e" font-size="12.5" font-weight="700">Sample app &#8594; GATE FAIL</text>
+<text x="920" y="433" fill="#c99" font-size="11.5">15 findings &#183; 12 blocking &#183; score 0 (F)</text>
+<text x="38" y="476" fill="#6f86a0" font-size="12">Prevention in the pipeline (code, deps, containers) &#8212; pairs with Cloud-Guard, which does the same for the cloud config.</text>
+</svg>
