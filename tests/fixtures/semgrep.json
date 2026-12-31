@@ -1,0 +1,60 @@
+{
+  "version": "1.90.0",
+  "results": [
+    {
+      "check_id": "python.flask.security.audit.tainted-sql-string",
+      "path": "app/vulnerable_app.py",
+      "start": {"line": 28},
+      "end": {"line": 28},
+      "extra": {
+        "severity": "ERROR",
+        "message": "User input is formatted directly into an SQL query, allowing SQL injection.",
+        "metadata": {"cwe": ["CWE-89: SQL Injection"], "owasp": ["A03:2021"]}
+      }
+    },
+    {
+      "check_id": "python.lang.security.audit.dangerous-subprocess-use",
+      "path": "app/vulnerable_app.py",
+      "start": {"line": 37},
+      "end": {"line": 37},
+      "extra": {
+        "severity": "ERROR",
+        "message": "subprocess call with shell=True and user input allows command injection.",
+        "metadata": {"cwe": ["CWE-78: OS Command Injection"]}
+      }
+    },
+    {
+      "check_id": "python.lang.security.audit.insecure-hash-algorithm-md5",
+      "path": "app/vulnerable_app.py",
+      "start": {"line": 44},
+      "end": {"line": 44},
+      "extra": {
+        "severity": "WARNING",
+        "message": "MD5 is a weak hash for passwords. Use a strong algorithm such as bcrypt or argon2.",
+        "metadata": {"cwe": ["CWE-327: Use of a Broken Cryptographic Algorithm"]}
+      }
+    },
+    {
+      "check_id": "python.lang.security.deserialization.avoid-pickle",
+      "path": "app/vulnerable_app.py",
+      "start": {"line": 50},
+      "end": {"line": 50},
+      "extra": {
+        "severity": "ERROR",
+        "message": "pickle.loads on untrusted input allows arbitrary code execution.",
+        "metadata": {"cwe": ["CWE-502: Deserialization of Untrusted Data"]}
+      }
+    },
+    {
+      "check_id": "python.flask.security.audit.app-run-param-config.debug-enabled",
+      "path": "app/vulnerable_app.py",
+      "start": {"line": 55},
+      "end": {"line": 55},
+      "extra": {
+        "severity": "WARNING",
+        "message": "Flask app running with debug=True exposes the Werkzeug debugger. Disable it in production.",
+        "metadata": {"cwe": ["CWE-489: Active Debug Code"]}
+      }
+    }
+  ]
+}

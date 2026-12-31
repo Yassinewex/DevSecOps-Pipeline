@@ -1,0 +1,18 @@
+[
+  {
+    "RuleID": "aws-access-token",
+    "Description": "AWS Access Token",
+    "File": "app/vulnerable_app.py",
+    "StartLine": 16,
+    "Match": "AWS_SECRET_ACCESS_KEY = \"REDACTED\"",
+    "Secret": "REDACTED"
+  },
+  {
+    "RuleID": "generic-api-key",
+    "Description": "Hardcoded Flask secret key",
+    "File": "app/vulnerable_app.py",
+    "StartLine": 17,
+    "Match": "SECRET_KEY = \"REDACTED\"",
+    "Secret": "REDACTED"
+  }
+]

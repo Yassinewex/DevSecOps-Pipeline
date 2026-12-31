@@ -1,0 +1,52 @@
+{
+  "dependencies": [
+    {
+      "name": "Flask",
+      "version": "0.12.2",
+      "vulns": [
+        {
+          "id": "CVE-2018-1000656",
+          "fix_versions": ["0.12.3"],
+          "aliases": ["PYSEC-2019-179"],
+          "description": "Flask before 0.12.3 is vulnerable to denial of service via crafted JSON."
+        }
+      ]
+    },
+    {
+      "name": "Jinja2",
+      "version": "2.10",
+      "vulns": [
+        {
+          "id": "CVE-2019-10906",
+          "fix_versions": ["2.10.1"],
+          "aliases": ["PYSEC-2019-217"],
+          "description": "Jinja2 before 2.10.1 allows sandbox escape via str.format_map."
+        }
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "5.3",
+      "vulns": [
+        {
+          "id": "CVE-2020-14343",
+          "fix_versions": ["5.4"],
+          "aliases": ["PYSEC-2021-142"],
+          "description": "PyYAML before 5.4 allows arbitrary code execution through full_load / FullLoader."
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.19.1",
+      "vulns": [
+        {
+          "id": "CVE-2018-18074",
+          "fix_versions": ["2.20.0"],
+          "aliases": ["PYSEC-2018-28"],
+          "description": "requests before 2.20.0 sends the Authorization header on cross-origin redirects."
+        }
+      ]
+    }
+  ]
+}
