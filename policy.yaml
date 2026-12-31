@@ -1,0 +1,17 @@
+# The gate policy: which findings block a release.
+# A real deploy stops when any finding sits at one of these severities.
+fail_on: [critical, high]
+
+# How much each severity subtracts from the 100-point posture score.
+weights:
+  critical: 25
+  high: 10
+  medium: 3
+  low: 1
+  info: 0
+
+# Accepted risks. A waived finding is kept in the report but does not block.
+# Each needs a reason, so the waiver is auditable.
+waivers: []
+  # - fingerprint: 0a1b2c3d4e5f
+  #   reason: "Dev-only dependency, not shipped. Reviewed 2026-01."
